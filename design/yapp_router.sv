@@ -646,21 +646,21 @@ module port_fsm (//FSM Control Signals
                  input en_reg_t router_enable,	//get router_enables
                  input [5:0] max_pkt_size,	//get max_pkt_size to fsm_core
                  input [3:0] intr_clr,		//get the clr bits of the current W1 of the int reg
-                 input [5:0] last_pkt_size,     //send the last pkt received size 
-                 input [7:0] parity_err_cnt,	//send the parity error counts
-                 input [7:0] len_err_cnt,	//send the length pkt exceed counts
-                 input [7:0] ill_addr_cnt,	//send the illegal address counts
-                 input [3:0] intr_stat,  	//send the current interrupt status
+                 inout [5:0] last_pkt_size,     //send the last pkt received size 
+                 inout [7:0] parity_err_cnt,	//send the parity error counts
+                 inout [7:0] len_err_cnt,	//send the length pkt exceed counts
+                 inout [7:0] ill_addr_cnt,	//send the illegal address counts
+                 inout [3:0] intr_stat,  	//send the current interrupt status
                  input [3:0] intr_ien,		//get the current interrupt enables
                  // Host Channel Counts Registers
-                 input [7:0] addr0_cnt,		//get the addr0 packet counts
-                 input [7:0] addr1_cnt,		//get the addr1 packet counts
-                 input [7:0] addr2_cnt,		//get the addr2 packet counts
-                 input [6:0] pkt_addr,          // packet address pointer in last packet
-                 input [7:0] pkt_data,          // contents of data at curr pkt_addr
-                 input [7:0] parity_out,        // send the parity back to the host
-                 input parity_done,             // send that the parity has been calculated
-                 input pkt_start, 		// start of pkt -held high while pkt is valid
+                 inout [7:0] addr0_cnt,		//get the addr0 packet counts
+                 inout [7:0] addr1_cnt,		//get the addr1 packet counts
+                 inout [7:0] addr2_cnt,		//get the addr2 packet counts
+                 inout [6:0] pkt_addr,          // packet address pointer in last packet
+                 inout [7:0] pkt_data,          // contents of data at curr pkt_addr
+                 inout [7:0] parity_out,        // send the parity back to the host
+                 inout parity_done,             // send that the parity has been calculated
+                 inout pkt_start, 		// start of pkt -held high while pkt is valid
                  // Input Port Data
                  input  [7:0] in_data,      
                  input  in_data_vld,    
